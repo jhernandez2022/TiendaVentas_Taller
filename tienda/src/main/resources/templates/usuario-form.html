@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Usuario Form</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>Formulario Usuario</header>
+
+<div class="container">
+
+    <form th:action="@{/api/usuarios/guardar}" th:object="${usuario}" method="post">
+
+        <input type="hidden" th:field="*{codigoUsuario}">
+
+        <input type="text" th:field="*{username}" placeholder="Username">
+        <input type="password" th:field="*{password}" placeholder="Password">
+        <input type="email" th:field="*{email}" placeholder="Email">
+        <input type="text" th:field="*{rol}" placeholder="Rol">
+        <input type="number" th:field="*{estado}" placeholder="Estado">
+
+        <button type="submit">Guardar</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

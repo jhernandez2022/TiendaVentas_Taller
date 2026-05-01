@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Clientes</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>Clientes</header>
+
+<div class="container">
+
+    <table>
+        <tr>
+            <th>DPI</th>
+            <th>Nombre</th>
+            <th>Apellido</th>
+            <th>Dirección</th>
+        </tr>
+
+        <tr th:each="c : ${clientes}">
+            <td th:text="${c.dpiCliente}"></td>
+            <td th:text="${c.nombreCliente}"></td>
+            <td th:text="${c.apellidoCliente}"></td>
+            <td th:text="${c.direccion}"></td>
+        </tr>
+    </table>
+
+</div>
+
+</body>
+</html>

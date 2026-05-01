@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Venta Form</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>Formulario Venta</header>
+
+<div class="container">
+
+    <form th:action="@{/api/ventas/guardar}" th:object="${venta}" method="post">
+
+        <input type="hidden" th:field="*{codigoVenta}">
+
+        <input type="date" th:field="*{fechaVenta}">
+        <input type="number" th:field="*{total}" placeholder="Total">
+
+        <button type="submit">Guardar</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

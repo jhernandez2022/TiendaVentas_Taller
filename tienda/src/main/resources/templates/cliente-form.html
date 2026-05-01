@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Cliente Form</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>Formulario Cliente</header>
+
+<div class="container">
+
+    <form th:action="@{/api/clientes/guardar}" th:object="${cliente}" method="post">
+
+        <input type="number" th:field="*{dpiCliente}" placeholder="DPI">
+        <input type="text" th:field="*{nombreCliente}" placeholder="Nombre">
+        <input type="text" th:field="*{apellidoCliente}" placeholder="Apellido">
+        <input type="text" th:field="*{direccion}" placeholder="Dirección">
+
+        <button type="submit">Guardar</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
